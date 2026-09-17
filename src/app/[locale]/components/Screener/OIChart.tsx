@@ -11,7 +11,7 @@ import {
 } from 'lightweight-charts'
 import { AssetPair } from '@/lib/screener/types'
 import { useTerminalStore } from '@/store/Screener/useTerminalStore'
-import { formatUsdShort } from '@/lib/screener/format'
+import { formatCoinShort } from '@/lib/screener/format'
 import { toLineData } from './chartUtils'
 
 interface Props {
@@ -136,7 +136,7 @@ const OIChart: React.FC<Props> = ({ pair }) => {
 				<h3 className='text-base font-bold text-[#D2D2FF]'>Open Interest</h3>
 				{currentOI !== null && (
 					<span className='text-sm font-mono text-[#98A0B3]'>
-						{formatUsdShort(currentOI)}
+						{formatCoinShort(currentOI, pair.coin)}
 					</span>
 				)}
 			</div>

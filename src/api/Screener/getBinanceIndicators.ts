@@ -42,22 +42,23 @@ export async function fetchOIHistory(
 	if (!res.ok) throw new Error(`OI history ${res.status}`)
 	const json = await res.json()
 	if (!Array.isArray(json)) throw new Error('OI history: no data')
-	const data: { sumOpenInterestValue: string; timestamp: number }[] = json
+	// `sumOpenInterest` is base-asset units (coins), not `sumOpenInterestValue`
+	// (USD notional). Notional rises with price, so a squeeze that unwinds
+	// positions would chart as rising OI — same convention as screener-service.
+	const data: { sumOpenInterest: string; timestamp: number }[] = json
 	return data.map(d => ({
 		time: Math.floor(d.timestamp / 1000),
-		value: parseFloat(d.sumOpenInterestValue),
+		value: parseFloat(d.sumOpenInterest),
 	}))
 }
 
 export async function fetchCurrentOI(symbol: string): Promise<{ oi: number; time: number }> {
-	const [oiRes, priceRes] = await Promise.all([
-		fetch(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${symbol}`),
-		fetch(`https://fapi.binance.com/fapi/v1/ticker/price?symbol=${symbol}`),
-	])
-	if (!oiRes.ok || !priceRes.ok) throw new Error('OI fetch failed')
+	const oiRes = await fetch(`https://fapi.binance.com/fapi/v1/openInterest?symbol=${symbol}`)
+	if (!oiRes.ok) throw new Error('OI fetch failed')
 	const oiData = await oiRes.json()
-	const priceData = await priceRes.json()
-	const oi = parseFloat(oiData.openInterest) * parseFloat(priceData.price)
+	// Base-asset units, verbatim from Binance — no price conversion, so the
+	// live tail shares units with fetchOIHistory's `sumOpenInterest`.
+	const oi = parseFloat(oiData.openInterest)
 	return { oi, time: Math.floor(oiData.time / 1000) }
 }
 

@@ -19,7 +19,14 @@ export interface DashboardAssetData {
 		close_24h?: number
 	}
 	oi?: {
+		/**
+		 * Open interest in base-asset units (coins), exactly as Binance reports
+		 * it — never USD notional. Not comparable across pairs (80K BTC vs
+		 * 500B SHIB); rank on the percent fields, or derive notional as
+		 * `ointerest_latest × ohlcv.close_latest`.
+		 */
 		ointerest_latest: number
+		/** Percent change of coin OI vs ~1h ago. `25` means +25%. */
 		ointerest_1h?: number
 		ointerest_4h?: number
 		ointerest_24h?: number
