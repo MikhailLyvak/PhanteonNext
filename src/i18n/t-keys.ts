@@ -27,6 +27,7 @@ export const TKeys = {
 	home: 'home',
 	about: 'about',
 	privacy: 'privacy',
+	terms: 'terms',
 	contacts: 'contacts',
 	webinars: 'webinars',
 	paywall: 'paywall',
@@ -170,6 +171,7 @@ export interface MessageShapes {
 		support: string
 		academy: string
 		privacyPolicy: string
+		termsOfUse: string
 		shopUpper: string
 		academyVbUpper: string
 		webinarsUpper: string
@@ -329,8 +331,35 @@ export interface MessageShapes {
 		section8Body: string
 		section9Title: string
 		section9Body: string
+		youtubeTitle: string
+		youtubeIntro: (values: RichValues) => ReactNode
+		youtubeLabel1: string
+		youtubeText1: string
+		youtubeLabel2: string
+		youtubeText2: string
+		youtubeLabel3: string
+		youtubeText3: string
+		youtubeLabel4: string
+		youtubeText4: (values: RichValues) => ReactNode
 		section10Title: string
 		section10Body: string
+	}
+	'terms': {
+		title: string
+		lastUpdated: string
+		intro: string
+		section1Title: string
+		section1Body: string
+		section2Title: string
+		section2Body: (values: RichValues) => ReactNode
+		section3Title: string
+		section3Body: (values: RichValues) => ReactNode
+		section4Title: string
+		section4Body: (values: RichValues) => ReactNode
+		section5Title: string
+		section5Body: (values: RichValues) => ReactNode
+		section6Title: string
+		section6Body: string
 	}
 	'contacts': {
 		breadcrumbTitle: string
