@@ -1,6 +1,12 @@
 import { setRequestLocale } from 'next-intl/server'
 import { getCustomTranslations } from '@/lib/contexts/translations/translations-server'
 import { TKeys } from '@/i18n/t-keys'
+import {
+  externalLink,
+  GOOGLE_PERMISSIONS_URL,
+  GOOGLE_PRIVACY_URL,
+  YOUTUBE_TERMS_URL,
+} from '@components/Legal/legalLinks'
 
 export default async function PrivacyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
@@ -124,6 +130,39 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
             {t.section9Title}
           </h2>
           <p>{t.section9Body}</p>
+        </section>
+
+        <section>
+          <h2 className="text-xl md:text-2xl font-semibold text-[#D2D2FF] mb-3">
+            {t.youtubeTitle}
+          </h2>
+          <p>
+            {t.youtubeIntro({
+              yt: externalLink(YOUTUBE_TERMS_URL),
+              gp: externalLink(GOOGLE_PRIVACY_URL),
+            })}
+          </p>
+          <ul className="list-disc pl-6 space-y-1">
+            <li>
+              <strong className="text-[#D2D2FF]">{t.youtubeLabel1}</strong>{' '}
+              {t.youtubeText1}
+            </li>
+            <li>
+              <strong className="text-[#D2D2FF]">{t.youtubeLabel2}</strong>{' '}
+              {t.youtubeText2}
+            </li>
+            <li>
+              <strong className="text-[#D2D2FF]">{t.youtubeLabel3}</strong>{' '}
+              {t.youtubeText3}
+            </li>
+            <li>
+              <strong className="text-[#D2D2FF]">{t.youtubeLabel4}</strong>{' '}
+              {t.youtubeText4({
+                revoke: externalLink(GOOGLE_PERMISSIONS_URL),
+                mail: externalLink('mailto:support@pantheonx.club'),
+              })}
+            </li>
+          </ul>
         </section>
 
         <section>

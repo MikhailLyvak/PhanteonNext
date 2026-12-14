@@ -254,12 +254,18 @@ const Footer = () => {
         <div className="max-w-8xl mx-auto px-4 py-4">
           <div className="flex max-md:flex-col justify-between items-center text-sm text-[#58587B]">
             <div>{tCommon.copyright}</div>
-            <div>
+            <div className="flex gap-4">
               <Link
                 href="/privacy"
                 className="hover:text-[#D2D2FF] transition-colors"
               >
                 {tNav.privacyPolicy}
+              </Link>
+              <Link
+                href="/terms"
+                className="hover:text-[#D2D2FF] transition-colors"
+              >
+                {tNav.termsOfUse}
               </Link>
             </div>
           </div>
